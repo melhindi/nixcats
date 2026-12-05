@@ -10,6 +10,10 @@ require("luasnip.loaders.from_vscode").lazy_load()
 require("luasnip.loaders.from_lua").lazy_load() -- luasnippets/ directories on the runtimepath
 
 require("blink.cmp").setup({
+  sources = nixCats('org') and {
+    per_filetype = { org = { inherit_defaults = true, 'org' } },
+    providers = { org = { name = 'Org', module = 'org.completion.blink' } },
+  } or nil,
   -- Use LuaSnip, so blink lists the snippets in luasnippets/ and <Tab> jumps through
   -- LuaSnip's fields (also those of autosnippets).
   snippets = { preset = 'luasnip' },
