@@ -96,6 +96,24 @@ in {
     });
   };
 
+  config.specs.org = {
+    enable = enabled "org";
+    data = [
+      (pkgs.vimUtils.buildVimPlugin rec {
+        pname = "org.nvim";
+        version = "3.2.1";
+        # Internal modules depend on being loaded by their entry points.
+        nvimRequireCheck = ["org" "org.extensions.roam"];
+        src = pkgs.fetchFromGitHub {
+          owner = "xheisenbugx";
+          repo = "org.nvim";
+          tag = "v${version}";
+          hash = "sha256-Rb5OV3CA+wayh/JnY2uPr6CE0frBMeGTtcNGbTCpA48=";
+        };
+      })
+    ];
+  };
+
   # Not enabled in any variant, same as before the migration.
   config.settings.categories.cpp = lib.mkDefault false;
   config.specs.cpp = {

@@ -40,7 +40,7 @@
     # Specs that only belong in the full `nixcats` package.
     onlyWith = enabled:
       lib.genAttrs
-      (lib.subtractLists enabled ["rPlugin" "zig" "latex" "typst" "python" "rust" "jj"])
+      (lib.subtractLists enabled ["rPlugin" "zig" "latex" "typst" "python" "rust" "jj" "org"])
       (_: false);
   in {
     # nvimcom for an R installed from the same lock as this config (e.g. your profile R):
