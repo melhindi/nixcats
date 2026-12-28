@@ -46,6 +46,10 @@ require('org').setup({
   },
 })
 
+vim.keymap.set('n', '<leader>nt', function()
+  vim.cmd.edit(todo_file)
+end, { desc = 'Open TODO file' })
+
 local function markdown_to_org(markdown)
   if not markdown:find('%S') then
     vim.notify('No Markdown to convert', vim.log.levels.WARN)
